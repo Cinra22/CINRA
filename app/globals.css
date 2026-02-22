@@ -1,26 +1,124 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- hard reset so NOTHING pushes the logo down --- */
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #0b0b0b;
+  color: #ffffff;
+}
+
+/* --- CINRA intro stage --- */
+.cinraStage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.06),
+      rgba(0, 0, 0, 0.92) 60%,
+      rgba(0, 0, 0, 1) 100%
+    ),
+    #0b0b0b;
+}
+
+/* logo lockup */
+.cinraLogo {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: cinraFadeIn 2.2s ease forwards;
+  animation-delay: 0.35s;
+}
+
+.cinraTitle {
+  font-size: clamp(44px, 6vw, 86px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: none;
+
+  /* soft studio glow */
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.32),
+    0 0 40px rgba(255, 255, 255, 0.14);
+}
+
+.cinraTag {
+  margin-top: 14px;
+  font-size: clamp(12px, 1.2vw, 16px);
+  letter-spacing: 0.35em;
+  opacity: 0.72;
+}
+
+/* “lights wake up” blobs */
+.cinraLight {
+  position: absolute;
+  top: 10vh;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: 0;
+  animation: cinraLightsOn 2.6s ease forwards;
+  z-index: 1;
+}
+
+.cinraLightLeft {
+  left: -110px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 240, 210, 0.85), rgba(255, 240, 210, 0) 60%);
+}
+
+.cinraLightRight {
+  right: -110px;
+  background: radial-gradient(circle at 35% 35%, rgba(210, 235, 255, 0.75), rgba(210, 235, 255, 0) 60%);
+}
+
+/* subtle beams / haze texture */
+.cinraBeams {
+  position: absolute;
+  inset: -30%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(0,0,0,0) 55%),
+    repeating-linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(0, 0, 0, 0) 14px,
+      rgba(0, 0, 0, 0) 40px
+    );
+  transform: rotate(-10deg);
+  animation: cinraBeamsIn 2.8s ease forwards;
+  animation-delay: 0.5s;
+}
+
+/* animations */
+@keyframes cinraFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinraLightsOn {
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes cinraBeamsIn {
+  to {
+    opacity: 0.25;
+  }
 }
